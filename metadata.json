@@ -1,0 +1,6 @@
+{
+  "name": "শপ — অনলাইন শপিং মার্কেটপ্লেস",
+  "description": "এ-পাচ্ছেন আপনার জীবনের সব প্রয়োজনীয় পণ্য! ১০০% অরিজিনাল পণ্য, বিশ্বস্ত সেবা ও সাশ্রয়ী মূল্যে বিশ্বস্ত অনলাইন শপ।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

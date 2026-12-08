@@ -1,0 +1,154 @@
+{
+  "entities": {
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Global storefront branding, contact details, hero slides, payment numbers, benefits, and footer configuration.",
+      "type": "object",
+      "properties": {
+        "shopName": { "type": "string", "maxLength": 60 },
+        "tagline": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "email": { "type": "string", "maxLength": 120 },
+        "address": { "type": "string", "maxLength": 200 },
+        "bkashNumber": { "type": "string", "maxLength": 30 },
+        "nagadNumber": { "type": "string", "maxLength": 30 },
+        "paymentNotice": { "type": "string", "maxLength": 200 },
+        "ownerName": { "type": "string", "maxLength": 80 },
+        "copyrightText": { "type": "string", "maxLength": 200 },
+        "aboutText": { "type": "string", "maxLength": 1500 },
+        "heroTitle": { "type": "string", "maxLength": 80 },
+        "heroSubtitle": { "type": "string", "maxLength": 160 },
+        "heroCtaText": { "type": "string", "maxLength": 40 },
+        "heroImageUrl": { "type": "string", "maxLength": 150000 },
+        "whyTitle": { "type": "string", "maxLength": 100 },
+        "whyPoints": { "type": "array" },
+        "usps": { "type": "array" },
+        "benefits": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "shopName",
+        "tagline",
+        "phone",
+        "email",
+        "address",
+        "bkashNumber",
+        "nagadNumber",
+        "ownerName",
+        "updatedAt"
+      ]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Product category shown in the navigation bar and category cards row.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 80 },
+        "iconType": { "type": "string", "maxLength": 40 },
+        "orderIndex": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "iconType", "orderIndex", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Storefront product item with pricing, stock, category, and image.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 120 },
+        "price": { "type": "number" },
+        "stock": { "type": "number" },
+        "categoryId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "categoryName": { "type": "string", "maxLength": 80 },
+        "imageUrl": { "type": "string", "maxLength": 150000 },
+        "description": { "type": "string", "maxLength": 1500 },
+        "isPopular": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "price", "stock", "categoryId", "categoryName", "isPopular", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order submitted from checkout or quick order form.",
+      "type": "object",
+      "properties": {
+        "customerName": { "type": "string", "maxLength": 100 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "address": { "type": "string", "maxLength": 300 },
+        "productName": { "type": "string", "maxLength": 300 },
+        "totalAmount": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["bkash", "nagad", "cod"] },
+        "transactionId": { "type": "string", "maxLength": 80 },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "shipped", "delivered", "cancelled"] },
+        "userId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "customerName",
+        "phone",
+        "address",
+        "productName",
+        "totalAmount",
+        "paymentMethod",
+        "status",
+        "userId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private customer profile containing PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "displayName": { "type": "string", "maxLength": 100 },
+        "email": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "address": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized admin user record.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 120 },
+        "addedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "addedBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/site_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Storefront configuration document (e.g. main)."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Product categories."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Catalog products."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Customer private profiles."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized administrators."
+    }
+  }
+}
